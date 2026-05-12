@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>متجر إلكتروني - تسوق أونلاين</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#4f46e5',
+                        secondary: '#ec4899'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-900 flex flex-col font-sans">
+    
+    <!-- Navbar -->
+    <nav id="navbar" class="bg-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2 cursor-pointer" onclick="router.navigate('/')">
+                    <i data-lucide="shopping-bag" class="text-primary w-8 h-8"></i>
+                    <span class="font-bold text-xl">متجري</span>
+                </div>
+                <div class="flex items-center gap-4">
+                    <button onclick="router.navigate('/cart')" class="relative p-2 text-gray-600 hover:text-primary transition-colors">
+                        <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center transform translate-x-1/4 -translate-y-1/4">0</span>
+                    </button>
+                    <button onclick="router.navigate('/admin-login')" class="p-2 text-gray-600 hover:text-primary transition-colors">
+                        <i data-lucide="user" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main id="app" class="flex-grow w-full max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <!-- Dynamic Content Injected Here -->
+    </main>
+
+    <!-- Footer -->
+    <footer id="footer" class="bg-gray-900 text-white py-12 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-right">
+            <div>
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+                    <i data-lucide="shopping-bag" class="text-primary w-8 h-8"></i>
+                    <span class="font-bold text-2xl">متجري</span>
+                </div>
+                <p class="text-gray-400">أفضل المنتجات بأفضل الأسعار. تسوق الآن واستمتع بتجربة فريدة.</p>
+            </div>
+            <div>
+                <h3 class="font-bold text-xl mb-4 text-primary">روابط سريعة</h3>
+                <ul class="space-y-2 text-gray-400">
+                    <li><a href="#" onclick="router.navigate('/'); return false;" class="hover:text-white transition">الرئيسية</a></li>
+                    <li><a href="#" onclick="router.navigate('/cart'); return false;" class="hover:text-white transition">السلة</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3 class="font-bold text-xl mb-4 text-primary">تواصل معنا</h3>
+                <div class="flex justify-center md:justify-start space-x-4 space-x-reverse">
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="facebook"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="twitter"></i></a>
+                    <a href="#" class="text-gray-400 hover:text-white transition"><i data-lucide="instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDKs -->
+    <script type="module" src="app.js"></script>
+</body>
+</html>
